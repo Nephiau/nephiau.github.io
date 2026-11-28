@@ -29,14 +29,14 @@ function Crystal({ paused }) {
     <group ref={group}>
       <mesh ref={mesh} geometry={geo}>
         <meshStandardMaterial
-          color="#8d84a8"
-          metalness={0.35}
-          roughness={0.3}
+          color="#f0f5f6"
+          metalness={0.1}
+          roughness={0.42}
           flatShading
         />
       </mesh>
       <mesh geometry={geo} scale={1.002}>
-        <meshBasicMaterial color="#eddca7" wireframe transparent opacity={0.55} />
+        <meshBasicMaterial color="#3b3844" wireframe transparent opacity={0.3} />
       </mesh>
     </group>
   )
@@ -54,9 +54,10 @@ export default function CrystalCanvas() {
       dpr={[1, 2]}
       gl={{ antialias: true, alpha: true }}
     >
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[3, 4, 5]} intensity={1.5} color="#fff6d8" />
-      <directionalLight position={[-4, -2, -3]} intensity={0.6} color="#b7a9e0" />
+      <ambientLight intensity={0.85} />
+      <directionalLight position={[3, 4, 5]} intensity={1.25} color="#ffedc4" />
+      <directionalLight position={[-4, -2, -3]} intensity={1} color="#f6c6d4" />
+      <directionalLight position={[0, -3, 2]} intensity={0.6} color="#bfe6ea" />
       <Crystal paused={paused} />
     </Canvas>
   )

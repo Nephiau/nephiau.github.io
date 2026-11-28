@@ -25,7 +25,7 @@ export default function Nav() {
 
   return (
     <>
-      <nav className="fixed inset-x-0 top-0 z-50 border-b-2 border-gold/70 bg-purple/95 backdrop-blur-sm">
+      <nav className="fixed inset-x-0 top-0 z-50 border-b-2 border-ink/10 bg-paper/90 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <a href="#top" className="flex items-center gap-3">
             <img src="/assets/crystal.png" alt="" className="h-7 w-7" />
@@ -46,7 +46,7 @@ export default function Nav() {
 
           <button
             type="button"
-            className="cursor-pointer text-gold md:hidden"
+            className="cursor-pointer text-ink md:hidden"
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -73,7 +73,7 @@ export default function Nav() {
       {open && (
         <div
           ref={menuRef}
-          className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-10 bg-purple md:hidden"
+          className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-10 bg-paper md:hidden"
         >
           {LINKS.map((l) => (
             <a

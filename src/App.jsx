@@ -8,15 +8,15 @@ import { Divider } from './components/ornaments'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-purple font-body text-gold">
+    <div className="min-h-screen bg-paper font-body text-ink">
       <Nav />
       <main>
         <Hero />
-        <Divider />
+        <Divider tone="cyan" />
         <About />
-        <Divider />
+        <Divider tone="yellow" />
         <Projects />
-        <Divider />
+        <Divider tone="pink" />
         <Contact />
       </main>
       <Footer />

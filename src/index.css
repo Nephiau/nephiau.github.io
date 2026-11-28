@@ -1,9 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-purple: rgb(76 74 90);
-  --color-purple-deep: rgb(58 56 71);
-  --color-gold: #eddca7;
+  --color-paper: #faf9f5;
+  --color-card: #ffffff;
+  --color-ink: #3b3844;
+  --color-cyan: #a9dce3;
+  --color-cyan-deep: #3f96a2;
+  --color-yellow: #f5da8e;
+  --color-yellow-deep: #b3862d;
+  --color-pink: #f6c6d0;
+  --color-pink-deep: #d5778e;
   --font-display: "Baskervville", Georgia, serif;
   --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
 }
@@ -13,23 +19,23 @@ html {
 }
 
 body {
-  background-color: var(--color-purple);
-  color: var(--color-gold);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-body);
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: var(--color-gold);
-  color: var(--color-purple);
+  background-color: var(--color-cyan);
+  color: var(--color-ink);
 }
 
 ::-webkit-scrollbar {
   width: 8px;
-  background-color: var(--color-purple-deep);
+  background-color: #efeadf;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: var(--color-gold);
+  background-color: var(--color-cyan-deep);
   border-radius: 999px;
 }
 
@@ -41,7 +47,7 @@ body {
 
 /* ported from the old site — the animated corner-border nav link */
 .nav-link {
-  --c: var(--color-gold);
+  --c: var(--color-ink);
   --b: 1px;
   --g: 4px;
   padding: calc(var(--g) + var(--b)) calc(var(--g) + var(--b) + 0.4em);
@@ -59,7 +65,8 @@ body {
 }
 
 .btn-outline {
-  border: 2px solid var(--color-gold);
+  border: 2px solid var(--color-ink);
+  color: var(--color-ink);
   padding: 0.7rem 1.6rem;
   font-size: 0.8rem;
   letter-spacing: 0.25em;
@@ -67,9 +74,9 @@ body {
   transition: 0.25s;
 }
 .btn-outline:hover {
-  background-color: var(--color-gold);
-  color: var(--color-purple);
-  filter: drop-shadow(0 0 12px rgb(237 220 167 / 0.5));
+  background-color: var(--color-yellow);
+  border-color: var(--color-yellow-deep);
+  filter: drop-shadow(0 0 14px rgb(245 218 142 / 0.65));
 }
 
 @keyframes drift {

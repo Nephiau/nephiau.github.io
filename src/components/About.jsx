@@ -6,12 +6,14 @@ import { CircleTag, SectionHeader } from './ornaments'
 const CARDS = [
   {
     id: 'experience',
+    tone: 'cyan',
     label: 'Experience',
     sub: 'Career Journey',
     body: '[ Your journey so far — school, self-taught milestones, internships, freelance work. A short list works great. ]',
   },
   {
     id: 'capability',
+    tone: 'yellow',
     label: 'Capability',
     sub: 'Technical Skill',
     icons: ['html2.webp', 'css.png', 'javascript.png', 'react.png'],
@@ -19,12 +21,25 @@ const CARDS = [
   },
   {
     id: 'mastery',
+    tone: 'pink',
     label: 'Mastery',
     sub: 'Specialty Sector',
     icons: ['UIUX.webp', 'frontend.webp', 'design.webp'],
     body: '[ What you specialize in — UI/UX, front-end engineering, visual design. ]',
   },
 ]
+
+const SUB_TONES = {
+  cyan: 'bg-cyan text-ink',
+  yellow: 'bg-yellow text-ink',
+  pink: 'bg-pink text-ink',
+}
+
+const PANEL_TONES = {
+  cyan: 'border-cyan-deep/30',
+  yellow: 'border-yellow-deep/30',
+  pink: 'border-pink-deep/30',
+}
 
 function Panel({ card }) {
   const ref = useRef(null)
@@ -43,18 +58,22 @@ function Panel({ card }) {
   return (
     <div
       ref={ref}
-      className="mt-6 w-full border-2 border-gold/50 bg-purple-deep/40 p-5 text-sm leading-relaxed text-gold/80"
+      className={`mt-6 w-full border-2 bg-card p-5 text-sm leading-relaxed text-ink/70 ${PANEL_TONES[card.tone]}`}
     >
       <p>{card.body}</p>
       {card.icons && (
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           {card.icons.map((icon) => (
-            <img
+            <span
               key={icon}
-              src={`/assets/${icon}`}
-              alt={icon.replace(/\.[a-z]+$/, '')}
-              className="h-10 w-10 object-contain"
-            />
+              className="flex h-14 w-14 items-center justify-center rounded-lg bg-ink/5"
+            >
+              <img
+                src={`/assets/${icon}`}
+                alt={icon.replace(/\.[a-z]+$/, '')}
+                className="h-9 w-9 object-contain"
+              />
+            </span>
           ))}
         </div>
       )}
@@ -65,8 +84,10 @@ function Panel({ card }) {
 function AboutCard({ card, open, onToggle }) {
   return (
     <div data-reveal className="flex w-full flex-col items-center">
-      <CircleTag label={card.label} active={open} onClick={onToggle} />
-      <div className="mt-5 bg-gold px-4 py-1.5 text-center text-[11px] font-medium uppercase tracking-[0.25em] text-purple">
+      <CircleTag label={card.label} tone={card.tone} active={open} onClick={onToggle} />
+      <div
+        className={`mt-5 px-4 py-1.5 text-center text-[11px] font-medium uppercase tracking-[0.25em] ${SUB_TONES[card.tone]}`}
+      >
         {card.sub}
       </div>
       {open && <Panel card={card} />}
@@ -81,10 +102,10 @@ export default function About() {
   return (
     <section id="about" ref={ref} className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeader kicker="Personal Insight" title="About Me" />
+        <SectionHeader kicker="Personal Insight" title="About Me" tone="cyan" />
         <p
           data-reveal
-          className="mx-auto mb-14 max-w-xl text-center text-sm leading-relaxed text-gold/70 md:mb-20 md:text-base"
+          className="mx-auto mb-14 max-w-xl text-center text-sm leading-relaxed text-ink/60 md:mb-20 md:text-base"
         >
           [ One sentence about what drives your work — the circles below open
           up for details. ]
