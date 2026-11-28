@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useReveal } from '../hooks/useReveal'
 import { Bar, SectionHeader } from './ornaments'
 
@@ -12,62 +13,93 @@ const TONES = {
   cyan: {
     bar: 'bg-cyan',
     dash: 'border-cyan-deep/40 group-hover:border-cyan-deep/80',
-    link: 'decoration-cyan-deep/50 hover:decoration-cyan-deep',
+    back: 'bg-cyan',
   },
   yellow: {
     bar: 'bg-yellow',
     dash: 'border-yellow-deep/40 group-hover:border-yellow-deep/80',
-    link: 'decoration-yellow-deep/50 hover:decoration-yellow-deep',
+    back: 'bg-yellow',
   },
   pink: {
     bar: 'bg-pink',
     dash: 'border-pink-deep/40 group-hover:border-pink-deep/80',
-    link: 'decoration-pink-deep/50 hover:decoration-pink-deep',
+    back: 'bg-pink',
   },
 }
 
 function ProjectCard({ tone }) {
   const t = TONES[tone]
+  const [flipped, setFlipped] = useState(false)
+
   return (
     <article
       data-reveal
-      className="group flex flex-col border-2 border-ink/15 bg-card transition duration-300 hover:-translate-y-1.5 hover:border-ink/30 hover:shadow-[0_14px_34px_rgba(59,56,68,0.12)]"
+      tabIndex={0}
+      onMouseEnter={() => setFlipped(true)}
+      onMouseLeave={() => setFlipped(false)}
+      onFocus={() => setFlipped(true)}
+      onBlur={() => setFlipped(false)}
+      onClick={() => setFlipped((v) => !v)}
+      className="group relative cursor-pointer perspective-[1400px] transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(59,56,68,0.14)]"
     >
       <div
-        className={`mx-5 mt-5 flex aspect-[16/10] flex-col items-center justify-center gap-2 border-2 border-dashed text-ink/40 transition ${t.dash} group-hover:text-ink/60`}
+        className={`relative aspect-[4/5] w-full transform-3d md:aspect-[4/3] motion-safe:transition-transform motion-safe:duration-700 ${
+          flipped ? 'rotate-y-180' : ''
+        } md:group-hover:rotate-y-180`}
       >
-        <span className="font-display text-xl tracking-[0.25em]">
-          IMAGE HERE
-        </span>
-        <span className="text-[10px] uppercase tracking-[0.3em]">
-          project screenshot
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <Bar tone={tone} className="h-1.5 w-12" />
-        <h3 className="font-display text-2xl text-ink">[ Project Title ]</h3>
-        <p className="text-sm leading-relaxed text-ink/60">
-          [ One or two lines: what this project does, what you built it with,
-          and anything you're proud of. ]
-        </p>
-        <div className="flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.2em] text-ink/60">
-          <span className="border border-ink/20 px-2 py-1">[ stack ]</span>
-          <span className="border border-ink/20 px-2 py-1">[ stack ]</span>
-          <span className="border border-ink/20 px-2 py-1">[ stack ]</span>
+        {/* front */}
+        <div className="absolute inset-0 flex flex-col border-2 border-ink/15 bg-card p-5 backface-hidden">
+          <Bar tone={tone} className="h-1.5 w-12" />
+          <div
+            className={`mt-5 flex flex-1 flex-col items-center justify-center gap-2 border-2 border-dashed text-ink/40 transition group-hover:text-ink/60 ${t.dash}`}
+          >
+            <span className="font-display text-xl tracking-[0.25em]">
+              IMAGE HERE
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.3em]">
+              project screenshot
+            </span>
+          </div>
+          <div className="mt-4 flex items-baseline justify-between gap-3">
+            <h3 className="font-display text-2xl text-ink">[ Project Title ]</h3>
+            <span className="text-[10px] uppercase tracking-[0.25em] text-ink/40">
+              flip ↻
+            </span>
+          </div>
         </div>
-        <div className="mt-auto flex gap-6 pt-3 text-xs uppercase tracking-[0.2em]">
-          <a
-            href="#"
-            className={`text-ink/70 underline underline-offset-4 transition hover:text-ink ${t.link}`}
-          >
-            Live ↗
-          </a>
-          <a
-            href="#"
-            className={`text-ink/70 underline underline-offset-4 transition hover:text-ink ${t.link}`}
-          >
-            Source ↗
-          </a>
+
+        {/* back */}
+        <div
+          className={`absolute inset-0 flex rotate-y-180 flex-col gap-4 border-2 border-ink/25 p-6 backface-hidden ${t.back}`}
+        >
+          <Bar tone="ink" className="h-1.5 w-12 opacity-50" />
+          <h3 className="font-display text-2xl text-ink">[ Project Title ]</h3>
+          <p className="text-sm leading-relaxed text-ink/75">
+            [ Details for this project — what problem it solves, how it was
+            built, and what you learned. This longer text lives on the back of
+            the card. ]
+          </p>
+          <div className="flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.2em] text-ink/70">
+            <span className="border border-ink/30 px-2 py-1">[ stack ]</span>
+            <span className="border border-ink/30 px-2 py-1">[ stack ]</span>
+            <span className="border border-ink/30 px-2 py-1">[ stack ]</span>
+          </div>
+          <div className="mt-auto flex gap-6 pt-2 text-xs uppercase tracking-[0.2em]">
+            <a
+              href="#"
+              onClick={(e) => e.stopPropagation()}
+              className="text-ink underline underline-offset-4 transition hover:text-ink/60"
+            >
+              Live ↗
+            </a>
+            <a
+              href="#"
+              onClick={(e) => e.stopPropagation()}
+              className="text-ink underline underline-offset-4 transition hover:text-ink/60"
+            >
+              Source ↗
+            </a>
+          </div>
         </div>
       </div>
     </article>

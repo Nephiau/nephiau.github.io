@@ -33,6 +33,10 @@ export function useReveal() {
             duration: 700,
             delay: 70 * Number(entry.target.dataset.revealIndex),
             ease: 'outQuad',
+            onComplete: () => {
+              // drop the inline transform so Tailwind hover transforms work
+              entry.target.style.transform = ''
+            },
           })
         }
       },
