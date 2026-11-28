@@ -6,6 +6,7 @@ import Projects from './components/Projects'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { Divider } from './components/ornaments'
+import { useAnimatedAnchors } from './utils/animatedScroll'
 
 const SceneBackground = lazy(() => import('./components/SceneBackground'))
 
@@ -16,6 +17,8 @@ export default function App() {
       ? 'dark'
       : 'light',
   )
+
+  useAnimatedAnchors()
 
   useEffect(() => {
     const root = document.documentElement

@@ -7,6 +7,53 @@ const LINKS = [
   { href: '#contact', label: 'Contact' },
 ]
 
+const SECTION_COLORS = {
+  top: '#a9dce3',
+  about: '#a9dce3',
+  projects: '#f5da8e',
+  contact: '#f6c6d0',
+}
+
+/** Thin ornament bar under the nav: fills with scroll progress and
+    recolors to the accent of the section currently on screen. */
+function ScrollProgress() {
+  const bar = useRef(null)
+
+  useEffect(() => {
+    let raf = 0
+    const update = () => {
+      const doc = document.documentElement
+      const max = doc.scrollHeight - window.innerHeight
+      const pct = max > 0 ? Math.min(1, window.scrollY / max) : 0
+      let active = 'top'
+      for (const id of ['about', 'projects', 'contact']) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+          active = id
+        }
+      }
+      if (bar.current) {
+        bar.current.style.width = `${pct * 100}%`
+        bar.current.style.background = SECTION_COLORS[active]
+      }
+    }
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  return <div ref={bar} className="absolute bottom-0 left-0 h-[2px] w-0" />
+}
+
 export default function Nav({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false)
   const menuRef = useRef(null)
@@ -105,6 +152,7 @@ export default function Nav({ theme, onToggleTheme }) {
             </button>
           </div>
         </div>
+        <ScrollProgress />
       </nav>
 
       {open && (
