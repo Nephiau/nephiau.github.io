@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-purple: rgb(76 74 90);
+  --color-purple-deep: rgb(58 56 71);
+  --color-gold: #eddca7;
+  --font-display: "Baskervville", Georgia, serif;
+  --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-purple);
+  color: var(--color-gold);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-purple);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background-color: var(--color-purple-deep);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-gold);
+  border-radius: 999px;
+}
+
+#about,
+#projects,
+#contact {
+  scroll-margin-top: 5rem;
+}
+
+/* ported from the old site — the animated corner-border nav link */
+.nav-link {
+  --c: var(--color-gold);
+  --b: 1px;
+  --g: 4px;
+  padding: calc(var(--g) + var(--b)) calc(var(--g) + var(--b) + 0.4em);
+  --_g: #0000 25%, var(--c) 0;
+  background:
+    conic-gradient(from 180deg at top var(--b) right var(--b), var(--_g))
+      var(--_i, 200%) 0 / 200% var(--_i, var(--b)) no-repeat,
+    conic-gradient(at bottom var(--b) left var(--b), var(--_g))
+      0 var(--_i, 200%) / var(--_i, var(--b)) 200% no-repeat;
+  transition: 0.3s, background-position 0.3s 0.3s;
+}
+.nav-link:hover {
+  --_i: 100%;
+  transition: 0.3s, background-size 0.3s 0.3s;
+}
+
+.btn-outline {
+  border: 2px solid var(--color-gold);
+  padding: 0.7rem 1.6rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  transition: 0.25s;
+}
+.btn-outline:hover {
+  background-color: var(--color-gold);
+  color: var(--color-purple);
+  filter: drop-shadow(0 0 12px rgb(237 220 167 / 0.5));
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 8px);
+  }
+}
+.scroll-cue {
+  animation: drift 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scroll-cue {
+    animation: none;
+  }
+}
