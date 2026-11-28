@@ -73,7 +73,7 @@ function NoteRiser({ color, offset, paused }) {
   )
 }
 
-function VinylPlayer({ paused }) {
+function VinylPlayer({ paused, pose }) {
   const root = useRef(null)
   const platter = useRef(null)
   const arm = useRef(null)
@@ -100,26 +100,17 @@ function VinylPlayer({ paused }) {
     [],
   )
 
-  useFrame((state, delta) => {
+  useFrame((state) => {
     if (paused) return
     const t = state.clock.elapsedTime
 
     platter.current.rotation.y = t * 1.5
     arm.current.rotation.y = 2.03 + Math.sin(t * 0.5) * 0.035
 
-    root.current.position.y = Math.sin(t * 0.9) * 0.09
-    root.current.rotation.y =
-      THREE.MathUtils.lerp(
-        root.current.rotation.y,
-        state.pointer.x * 0.25,
-        0.05,
-      ) +
-      Math.sin(t * 0.35) * 0.1
-    root.current.rotation.x = THREE.MathUtils.lerp(
-      root.current.rotation.x,
-      -state.pointer.y * 0.18,
-      0.05,
-    )
+    // rotation only changes while the visitor drags the player
+    root.current.position.y = Math.sin(t * 0.9) * 0.08
+    root.current.rotation.y = pose.current.y
+    root.current.rotation.x = pose.current.x
   })
 
   return (
@@ -341,23 +332,63 @@ function OrbitMotion({ speed, index, paused, children }) {
   return <group ref={ref}>{children}</group>
 }
 
-export default function CrystalCanvas({ theme }) {
+export default function CrystalCanvas() {
   const paused = useMemo(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     [],
   )
 
+  const pose = useRef({ x: 0, y: 0 })
+  const drag = useRef({ active: false, lastX: 0, lastY: 0 })
+
+  const onPointerDown = (e) => {
+    drag.current.active = true
+    drag.current.lastX = e.clientX
+    drag.current.lastY = e.clientY
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {
+      // synthetic/disconnected pointers can't capture — drag still works
+    }
+  }
+
+  const onPointerMove = (e) => {
+    if (!drag.current.active) return
+    const dx = e.clientX - drag.current.lastX
+    const dy = e.clientY - drag.current.lastY
+    drag.current.lastX = e.clientX
+    drag.current.lastY = e.clientY
+    pose.current.y += dx * 0.008
+    pose.current.x = THREE.MathUtils.clamp(
+      pose.current.x + dy * 0.005,
+      -0.5,
+      0.5,
+    )
+  }
+
+  const endDrag = () => {
+    drag.current.active = false
+  }
+
   return (
-    <Canvas
-      camera={{ position: [0, 0, 5.4], fov: 45 }}
-      dpr={[1, 2]}
-      gl={{ antialias: true, alpha: true }}
+    <div
+      className="h-full w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
     >
-      <ambientLight intensity={0.85} />
-      <directionalLight position={[3, 4, 5]} intensity={1.25} color="#ffedc4" />
-      <directionalLight position={[-4, -2, -3]} intensity={1} color="#f6c6d4" />
-      <directionalLight position={[0, -3, 2]} intensity={0.6} color="#bfe6ea" />
-      <VinylPlayer paused={paused} theme={theme} />
-    </Canvas>
+      <Canvas
+        camera={{ position: [0, 0, 5.4], fov: 45 }}
+        dpr={[1, 2]}
+        gl={{ antialias: true, alpha: true }}
+      >
+        <ambientLight intensity={0.85} />
+        <directionalLight position={[3, 4, 5]} intensity={1.25} color="#ffedc4" />
+        <directionalLight position={[-4, -2, -3]} intensity={1} color="#f6c6d4" />
+        <directionalLight position={[0, -3, 2]} intensity={0.6} color="#bfe6ea" />
+        <VinylPlayer paused={paused} pose={pose} />
+      </Canvas>
+    </div>
   )
 }

@@ -48,7 +48,7 @@ export default function App() {
           onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
         />
         <main>
-          <Hero theme={theme} />
+          <Hero />
           <Divider tone="cyan" />
           <About />
           <Divider tone="yellow" />

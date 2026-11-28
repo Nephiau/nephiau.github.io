@@ -4,7 +4,7 @@ import { Bar } from './ornaments'
 
 const CrystalCanvas = lazy(() => import('./CrystalCanvas'))
 
-export default function Hero({ theme }) {
+export default function Hero() {
   const ref = useReveal()
 
   return (
@@ -52,10 +52,15 @@ export default function Hero({ theme }) {
           </div>
         </div>
 
-        <div data-reveal className="h-[340px] md:h-[540px]">
-          <Suspense fallback={null}>
-            <CrystalCanvas theme={theme} />
-          </Suspense>
+        <div data-reveal className="flex flex-col">
+          <div className="h-[340px] md:h-[540px]">
+            <Suspense fallback={null}>
+              <CrystalCanvas />
+            </Suspense>
+          </div>
+          <p className="text-center text-[10px] uppercase tracking-[0.3em] text-ink/35">
+            drag to spin
+          </p>
         </div>
       </div>
 
