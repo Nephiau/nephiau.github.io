@@ -70,32 +70,40 @@ function ProjectCard({ tone }) {
 
         {/* back */}
         <div
-          className={`absolute inset-0 flex rotate-y-180 flex-col gap-4 border-2 border-ink/25 p-6 backface-hidden ${t.back}`}
+          className={`absolute inset-0 flex rotate-y-180 flex-col gap-4 border-2 border-accent-ink/25 p-6 backface-hidden ${t.back}`}
         >
-          <Bar tone="ink" className="h-1.5 w-12 opacity-50" />
-          <h3 className="font-display text-2xl text-ink">[ Project Title ]</h3>
-          <p className="text-sm leading-relaxed text-ink/75">
+          <Bar tone="accentInk" className="h-1.5 w-12 opacity-60" />
+          <h3 className="font-display text-2xl text-accent-ink">
+            [ Project Title ]
+          </h3>
+          <p className="text-sm leading-relaxed text-accent-ink/75">
             [ Details for this project — what problem it solves, how it was
             built, and what you learned. This longer text lives on the back of
             the card. ]
           </p>
-          <div className="flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.2em] text-ink/70">
-            <span className="border border-ink/30 px-2 py-1">[ stack ]</span>
-            <span className="border border-ink/30 px-2 py-1">[ stack ]</span>
-            <span className="border border-ink/30 px-2 py-1">[ stack ]</span>
+          <div className="flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.2em] text-accent-ink/70">
+            <span className="border border-accent-ink/30 px-2 py-1">
+              [ stack ]
+            </span>
+            <span className="border border-accent-ink/30 px-2 py-1">
+              [ stack ]
+            </span>
+            <span className="border border-accent-ink/30 px-2 py-1">
+              [ stack ]
+            </span>
           </div>
           <div className="mt-auto flex gap-6 pt-2 text-xs uppercase tracking-[0.2em]">
             <a
               href="#"
               onClick={(e) => e.stopPropagation()}
-              className="text-ink underline underline-offset-4 transition hover:text-ink/60"
+              className="text-accent-ink underline underline-offset-4 transition hover:opacity-60"
             >
               Live ↗
             </a>
             <a
               href="#"
               onClick={(e) => e.stopPropagation()}
-              className="text-ink underline underline-offset-4 transition hover:text-ink/60"
+              className="text-accent-ink underline underline-offset-4 transition hover:opacity-60"
             >
               Source ↗
             </a>

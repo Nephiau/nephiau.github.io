@@ -1,5 +1,6 @@
 const BG_TONES = {
   ink: 'bg-ink',
+  accentInk: 'bg-accent-ink',
   cyan: 'bg-cyan',
   yellow: 'bg-yellow',
   pink: 'bg-pink',
@@ -46,39 +47,5 @@ export function SectionHeader({ kicker, title, tone = 'cyan' }) {
       </h2>
       <Line data-reveal tone={tone} className="mt-5 w-44" />
     </header>
-  )
-}
-
-const CIRCLE_TONES = {
-  cyan: {
-    border: 'border-cyan-deep',
-    glow: 'drop-shadow-[0_0_18px_rgba(169,220,227,0.8)]',
-    hover: 'hover:drop-shadow-[0_0_18px_rgba(169,220,227,0.8)]',
-  },
-  yellow: {
-    border: 'border-yellow-deep',
-    glow: 'drop-shadow-[0_0_18px_rgba(245,218,142,0.8)]',
-    hover: 'hover:drop-shadow-[0_0_18px_rgba(245,218,142,0.8)]',
-  },
-  pink: {
-    border: 'border-pink-deep',
-    glow: 'drop-shadow-[0_0_18px_rgba(246,198,208,0.8)]',
-    hover: 'hover:drop-shadow-[0_0_18px_rgba(246,198,208,0.8)]',
-  },
-}
-
-export function CircleTag({ label, tone = 'cyan', className = '', active = false, onClick }) {
-  const t = CIRCLE_TONES[tone]
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-expanded={active}
-      className={`flex aspect-square w-full max-w-48 cursor-pointer select-none flex-col items-center justify-center rounded-full border-[3px] font-display text-2xl text-ink transition duration-300 hover:scale-[1.04] ${t.border} ${t.hover} ${
-        active ? t.glow : ''
-      } ${className}`}
-    >
-      {label}
-    </button>
   )
 }

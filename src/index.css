@@ -1,15 +1,37 @@
 @import "tailwindcss";
 
-@theme {
-  --color-paper: #faf9f5;
-  --color-card: #ffffff;
-  --color-ink: #3b3844;
-  --color-cyan: #a9dce3;
-  --color-cyan-deep: #3f96a2;
-  --color-yellow: #f5da8e;
-  --color-yellow-deep: #b3862d;
-  --color-pink: #f6c6d0;
-  --color-pink-deep: #d5778e;
+:root {
+  --paper: #faf9f5;
+  --card: #ffffff;
+  --ink: #3b3844;
+  --cyan: #a9dce3;
+  --cyan-deep: #3f96a2;
+  --yellow: #f5da8e;
+  --yellow-deep: #b3862d;
+  --pink: #f6c6d0;
+  --pink-deep: #d5778e;
+}
+
+.dark {
+  --paper: #26242e;
+  --card: #322f3c;
+  --ink: #efecf4;
+  --cyan-deep: #8fd0d9;
+  --yellow-deep: #e3c67c;
+  --pink-deep: #eeaec2;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-cyan: var(--cyan);
+  --color-cyan-deep: var(--cyan-deep);
+  --color-yellow: var(--yellow);
+  --color-yellow-deep: var(--yellow-deep);
+  --color-pink: var(--pink);
+  --color-pink-deep: var(--pink-deep);
+  --color-accent-ink: #3b3844;
   --font-display: "Baskervville", Georgia, serif;
   --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
 }
@@ -19,23 +41,37 @@ html {
 }
 
 body {
-  background-color: var(--color-paper);
-  color: var(--color-ink);
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
   overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* short-lived global transition while the theme flips */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    fill 0.35s ease,
+    box-shadow 0.35s ease !important;
 }
 
 ::selection {
-  background-color: var(--color-cyan);
-  color: var(--color-ink);
+  background-color: var(--cyan);
+  color: #3b3844;
 }
 
 ::-webkit-scrollbar {
   width: 8px;
-  background-color: #efeadf;
+  background-color: color-mix(in oklab, var(--ink) 8%, transparent);
 }
 ::-webkit-scrollbar-thumb {
-  background-color: var(--color-cyan-deep);
+  background-color: var(--cyan-deep);
   border-radius: 999px;
 }
 
@@ -76,6 +112,7 @@ body {
 .btn-outline:hover {
   background-color: var(--color-yellow);
   border-color: var(--color-yellow-deep);
+  color: #3b3844;
   filter: drop-shadow(0 0 14px rgb(245 218 142 / 0.65));
 }
 
