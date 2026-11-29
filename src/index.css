@@ -1,139 +1,538 @@
 @import "tailwindcss";
 
-:root {
-  --paper: #faf9f5;
-  --card: #ffffff;
-  --ink: #3b3844;
-  --cyan: #a9dce3;
-  --cyan-deep: #3f96a2;
-  --yellow: #f5da8e;
-  --yellow-deep: #b3862d;
-  --pink: #f6c6d0;
-  --pink-deep: #d5778e;
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/ibm-plex-mono-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Plex Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/ibm-plex-mono-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plex Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/ibm-plex-mono-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-serif-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-serif-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-serif-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-serif-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-.dark {
-  --paper: #26242e;
-  --card: #322f3c;
-  --ink: #efecf4;
-  --cyan-deep: #8fd0d9;
-  --yellow-deep: #e3c67c;
-  --pink-deep: #eeaec2;
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/assets/fonts/montserrat-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f4f0e6;
+  --sheet: #faf7ef;
+  --ink: #14120f;
+  --ink-soft: #565043;
+  --rule: #d6cfc0;
+  --rule-strong: #14120f;
+  --key: #ffffff;
+  --key-shadow: #e7e1d4;
+  --accent: #b08d57;
+  --accent-deep: #8f6f3f;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #12100c;
+  --sheet: #1b1710;
+  --ink: #f2ede1;
+  --ink-soft: #b6ab97;
+  --rule: #3a3327;
+  --rule-strong: #e8e1d2;
+  --key: #ffffff;
+  --key-shadow: #2a2620;
+  --accent: #c9a24b;
+  --accent-deep: #d9b564;
 }
 
 @theme inline {
   --color-paper: var(--paper);
-  --color-card: var(--card);
+  --color-sheet: var(--sheet);
   --color-ink: var(--ink);
-  --color-cyan: var(--cyan);
-  --color-cyan-deep: var(--cyan-deep);
-  --color-yellow: var(--yellow);
-  --color-yellow-deep: var(--yellow-deep);
-  --color-pink: var(--pink);
-  --color-pink-deep: var(--pink-deep);
-  --color-accent-ink: #3b3844;
-  --font-display: "Baskervville", Georgia, serif;
-  --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-key: var(--key);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-brand: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Plex Mono", ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
 }
 
 body {
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  overflow-x: hidden;
-  transition: background-color 0.35s ease, color 0.35s ease;
-}
-
-/* short-lived global transition while the theme flips */
-html.theme-anim,
-html.theme-anim *,
-html.theme-anim *::before,
-html.theme-anim *::after {
-  transition:
-    background-color 0.35s ease,
-    border-color 0.35s ease,
-    color 0.35s ease,
-    fill 0.35s ease,
-    box-shadow 0.35s ease !important;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: clip;
+  font-feature-settings: "kern";
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::selection {
-  background-color: var(--cyan);
-  color: #3b3844;
+  background-color: var(--accent-deep);
+  color: var(--paper);
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  background-color: color-mix(in oklab, var(--ink) 8%, transparent);
+  width: 9px;
+  background-color: var(--paper);
 }
 ::-webkit-scrollbar-thumb {
-  background-color: var(--cyan-deep);
-  border-radius: 999px;
+  background-color: var(--rule);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ink-soft);
 }
 
-#about,
-#projects,
-#contact {
-  scroll-margin-top: 5rem;
+:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+}
+a:focus-visible,
+button:focus-visible {
+  border-radius: 1px;
 }
 
-/* ported from the old site — the animated corner-border nav link */
-.nav-link {
-  --c: var(--color-ink);
-  --b: 1px;
-  --g: 4px;
-  padding: calc(var(--g) + var(--b)) calc(var(--g) + var(--b) + 0.4em);
-  --_g: #0000 25%, var(--c) 0;
-  background:
-    conic-gradient(from 180deg at top var(--b) right var(--b), var(--_g))
-      var(--_i, 200%) 0 / 200% var(--_i, var(--b)) no-repeat,
-    conic-gradient(at bottom var(--b) left var(--b), var(--_g))
-      0 var(--_i, 200%) / var(--_i, var(--b)) 200% no-repeat;
-  transition: 0.3s, background-position 0.3s 0.3s;
-}
-.nav-link:hover {
-  --_i: 100%;
-  transition: 0.3s, background-size 0.3s 0.3s;
+@layer components {
+  /* Labels are quiet sentence-case sans, not caps mono. Mono now means "data". */
+  .meta {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    color: var(--ink-soft);
+  }
+
+  .datum {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--ink-soft);
+  }
+
+  .stamp {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent-deep);
+    border: 1.5px solid var(--accent-deep);
+    padding: 0.3rem 0.55rem;
+    transform: rotate(-2deg);
+    box-shadow: inset 0 0 0 1px rgba(143, 111, 63, 0.16);
+  }
+
+  .entry-link {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--ink);
+    border-bottom: 1.5px solid var(--accent-deep);
+    padding-bottom: 1px;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+  .entry-link:hover,
+  .entry-link:focus-visible {
+    background-color: var(--accent-deep);
+    color: var(--paper);
+  }
 }
 
-.btn-outline {
-  border: 2px solid var(--color-ink);
-  color: var(--color-ink);
-  padding: 0.7rem 1.6rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  transition: 0.25s;
-}
-.btn-outline:hover {
-  background-color: var(--color-yellow);
-  border-color: var(--color-yellow-deep);
-  color: #3b3844;
-  filter: drop-shadow(0 0 14px rgb(245 218 142 / 0.65));
+.rule-hairline {
+  display: block;
+  height: 1px;
+  background-color: var(--rule);
 }
 
-@keyframes drift {
+.rule-strong {
+  display: block;
+  height: 1.5px;
+  background-color: var(--rule-strong);
+}
+
+/* Five-line staff, used as a quiet section divider. */
+.staff {
+  display: grid;
+  gap: 7px;
+}
+.staff > span {
+  height: 1px;
+  background-color: var(--rule);
+  transform-origin: left center;
+}
+
+/* Static piano keyboard strip, used as a structural divider. */
+.piano-rule {
+  display: flex;
+  height: 34px;
+  border-top: 1.5px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
+.piano-rule .wk {
+  position: relative;
+  flex: 1 1 0;
+  background: linear-gradient(180deg, #ffffff 0%, #efe9dc 100%);
+  border-right: 1px solid var(--rule);
+}
+.piano-rule .wk:last-child {
+  border-right: 0;
+}
+.piano-rule .bk {
+  position: absolute;
+  top: 0;
+  right: -22%;
+  width: 44%;
+  height: 62%;
+  background: linear-gradient(180deg, #2a2620 0%, #14120f 100%);
+  z-index: 1;
+  border-radius: 0 0 2px 2px;
+}
+
+/* Aged music manuscript: warm ochre wash, printed staff groups, grain and fibre. */
+.paper-texture {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  background-image:
+    radial-gradient(ellipse 85% 60% at 18% 8%, rgba(176, 141, 86, 0.22), transparent 62%),
+    radial-gradient(ellipse 75% 55% at 86% 80%, rgba(158, 123, 70, 0.2), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 62% 42%, rgba(192, 161, 106, 0.14), transparent 58%),
+    radial-gradient(circle at 50% 46%, transparent 54%, rgba(116, 88, 48, 0.32) 100%),
+    linear-gradient(
+      to bottom,
+      rgba(150, 116, 64, 0.26) 0 1px,
+      transparent 1px 9px,
+      rgba(150, 116, 64, 0.26) 9px 10px,
+      transparent 10px 17px,
+      rgba(150, 116, 64, 0.26) 17px 18px,
+      transparent 18px 25px,
+      rgba(150, 116, 64, 0.26) 25px 26px,
+      transparent 26px 33px,
+      rgba(150, 116, 64, 0.26) 33px 34px,
+      transparent 34px 96px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.42'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='760'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='0.3'/%3E%3C/svg%3E");
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 96px,
+    180px 180px,
+    760px 760px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat-y, repeat, repeat;
+  transition: opacity 0.3s ease;
+}
+
+/* In dark mode the manuscript turns into a faint grain on dark leather. */
+:root[data-theme="dark"] .paper-texture {
+  mix-blend-mode: screen;
+  opacity: 0.14;
+  background-image:
+    radial-gradient(ellipse at 16% 10%, rgba(201, 162, 75, 0.08), transparent 60%),
+    radial-gradient(ellipse at 84% 76%, rgba(201, 162, 75, 0.06), transparent 58%),
+    radial-gradient(ellipse at 62% 38%, rgba(201, 162, 75, 0.04), transparent 52%),
+    radial-gradient(circle at 50% 46%, transparent 60%, rgba(0, 0, 0, 0.5) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='0.35'/%3E%3C/svg%3E");
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    200px 200px,
+    900px 900px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+}
+
+/* The hero sheet is frosted glass: the 3D piano behind it stays visible, softly blurred. */
+.music-sheet {
+  background-color: rgba(250, 247, 239, 0.4);
+  -webkit-backdrop-filter: blur(5px) saturate(1.1);
+  backdrop-filter: blur(5px) saturate(1.1);
+}
+:root[data-theme="dark"] .music-sheet {
+  background-color: rgba(27, 23, 16, 0.35);
+}
+
+/* Hover: each letter of the title hops in turn, and every hop releases a note. */
+.work-letters {
+  display: inline-flex;
+  align-items: baseline;
+}
+.work-letter {
+  position: relative;
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+.work-letter--space {
+  width: 0.28em;
+}
+.work-row:hover .work-letter,
+.work-row:focus-visible .work-letter {
+  animation: letter-hop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  animation-delay: calc(var(--i) * 55ms);
+}
+@keyframes letter-hop {
   0%,
+  60%,
   100% {
-    transform: translate(-50%, 0);
+    transform: translateY(0) rotate(0deg);
   }
-  50% {
-    transform: translate(-50%, 8px);
+  18% {
+    transform: translateY(-6px) rotate(-4deg);
+  }
+  32% {
+    transform: translateY(1px) rotate(1deg);
+  }
+  45% {
+    transform: translateY(0) rotate(0deg);
   }
 }
-.scroll-cue {
-  animation: drift 2.2s ease-in-out infinite;
+
+/* The note that pops out of a hop. Hidden until hover. */
+.work-letter-note {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--accent-deep);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.work-row:hover .work-letter-note,
+.work-row:focus-visible .work-letter-note {
+  animation: letter-note-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: calc(var(--i) * 55ms);
+}
+@keyframes letter-note-pop {
+  0%,
+  6%,
+  46%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 3px) scale(0.6) rotate(-8deg);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.05) rotate(5deg);
+  }
+  34% {
+    opacity: 0;
+    transform: translate(-50%, -22px) scale(0.9) rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-row:hover .work-letter,
+  .work-row:focus-visible .work-letter,
+  .work-row:hover .work-letter-note,
+  .work-row:focus-visible .work-letter-note {
+    animation: none;
+  }
+  .work-letter-note {
+    opacity: 0;
+  }
+}
+
+/* Collapsible work entry: the row expands smoothly via a 0fr→1fr grid track. */
+.work-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-panel.is-open {
+  grid-template-rows: 1fr;
+}
+.work-panel > div {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-panel {
+    transition: none;
+  }
+}
+
+/* ---------- intro screen: a blank staff that plays when you click ---------- */
+
+.intro-line {
+  transform-origin: left center;
+  animation: intro-draw 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes intro-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.intro-clef {
+  animation: intro-fade 0.7s ease both;
+  animation-delay: 0.15s;
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Notes sit invisible until the visitor presses play. */
+.intro-note {
+  opacity: 0;
+}
+.intro-note.is-playing {
+  animation: intro-note-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes intro-note-pop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.intro-bar-fill {
+  animation: intro-progress 3.5s cubic-bezier(0.4, 0, 0.4, 1) forwards;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+@keyframes intro-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.intro-screen.is-leaving {
+  animation: intro-out 0.5s ease 3.15s both;
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-line,
+  .intro-clef,
+  .intro-note.is-playing,
+  .intro-bar-fill {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+  .intro-screen.is-leaving {
+    animation: intro-out 0.2s ease 0.3s both;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .scroll-cue {
-    animation: none;
   }
 }

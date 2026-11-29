@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T15:40:00.000Z",
+  "title": "Design System: Nephia — Bench Log",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Log Paper",
+        "canonical": "#f2f1ea",
+        "tonalRamp": ["#1c1c18", "#31302a", "#4a4840", "#66635a", "#858277", "#a6a399", "#c9c6bc", "#f2f1ea"]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet Light",
+        "canonical": "#f6f5f0",
+        "tonalRamp": ["#1d1d1a", "#33332c", "#4c4b43", "#68675d", "#878579", "#a8a69b", "#cdcbc0", "#f6f5f0"]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Iron Ink",
+        "canonical": "#1d1d1b",
+        "tonalRamp": ["#1d1d1b", "#333330", "#4d4c48", "#696863", "#888680", "#a9a7a1", "#cdcbc6", "#f2f1ee"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#5c5a52",
+        "tonalRamp": ["#1d1c1a", "#33322e", "#4d4c46", "#6a6860", "#88867c", "#a9a79c", "#cdcbc1", "#f2f1eb"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule Hairline",
+        "canonical": "#cfc9b9",
+        "tonalRamp": ["#1e1d19", "#35332c", "#4f4d43", "#6c695c", "#8b8777", "#aca798", "#d0cbbd", "#f4f2e9"]
+      },
+      "petrol": {
+        "role": "secondary",
+        "displayName": "Petrol",
+        "canonical": "#26413e",
+        "tonalRamp": ["#13211f", "#1b2f2d", "#26413e", "#34594f", "#487365", "#678f80", "#9bb5a9", "#d6e2da"]
+      },
+      "stamp": {
+        "role": "primary",
+        "displayName": "State Vermilion",
+        "canonical": "#a6301f",
+        "tonalRamp": ["#2a0d09", "#45160f", "#632016", "#85291c", "#a6301f", "#c2503d", "#dd8c7d", "#f5cfc7"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name, once, at the top of the log." },
+      "headline": { "displayName": "Headline", "purpose": "Section openers." },
+      "title": { "displayName": "Title", "purpose": "Project titles inside an entry." },
+      "body": { "displayName": "Body", "purpose": "Summaries and prose." },
+      "label": { "displayName": "Label", "purpose": "Every recorded fact: dates, indices, stacks, captions." }
+    },
+    "shadows": [
+      {
+        "name": "tape-contact",
+        "value": "0 1px 2px rgba(29, 29, 27, 0.14)",
+        "purpose": "Contact shadow under the masking tape holding a figure."
+      }
+    ],
+    "motion": [
+      { "name": "stamp-square", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "A hovered entry squares its rotated stamp." },
+      { "name": "figure-square", "value": "cubic-bezier(0, 0, 0.2, 1)", "purpose": "A hovered figure rotates back to square." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Entry Link",
+      "kind": "custom",
+      "refersTo": "link-entry",
+      "description": "Mono uppercase action inside an entry; fills with petrol on hover.",
+      "html": "<a class=\"ds-entry-link\" href=\"#\">Open live build</a>",
+      "css": ".ds-entry-link { font-family: 'Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1d1d1b; border-bottom: 1.5px solid #26413e; padding-bottom: 1px; text-decoration: none; transition: background-color .18s ease, color .18s ease; } .ds-entry-link:hover { background-color: #26413e; color: #f2f1ea; } .ds-entry-link:focus-visible { outline: 2px solid #26413e; outline-offset: 3px; }"
+    },
+    {
+      "name": "State Stamp",
+      "kind": "chip",
+      "refersTo": "stamp",
+      "description": "Rubber-stamp result on an entry. Rotated at rest, squares on hover.",
+      "html": "<span class=\"ds-stamp\">Runs</span>",
+      "css": ".ds-stamp { display: inline-block; font-family: 'Plex Mono', ui-monospace, monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #a6301f; border: 1.5px solid #a6301f; padding: .35rem .6rem; transform: rotate(-2.5deg); box-shadow: inset 0 0 0 1px rgba(166,48,31,.18); transition: transform .35s cubic-bezier(.16,1,.3,1); } .ds-stamp:hover { transform: rotate(0deg); }"
+    },
+    {
+      "name": "Taped Figure",
+      "kind": "card",
+      "description": "Evidence photograph held by two tape strips, captioned in the margin.",
+      "html": "<figure class=\"ds-figure-wrap\"><div class=\"ds-figure\"><img src=\"/assets/project-1.png\" alt=\"Screenshot\" /></div><figcaption class=\"ds-figure-cap\">Fig. 01 — as run</figcaption></figure>",
+      "css": ".ds-figure-wrap { margin: 0; transform: rotate(-.5deg); } .ds-figure { position: relative; background: #e6e3d6; border: 1px solid #cfc9b9; } .ds-figure img { display: block; width: 100%; } .ds-figure::before, .ds-figure::after { content: ''; position: absolute; top: -9px; width: 74px; height: 21px; background: rgba(238,232,208,.82); box-shadow: 0 1px 2px rgba(29,29,27,.14); } .ds-figure::before { left: -13px; transform: rotate(-5.5deg); } .ds-figure::after { right: -13px; transform: rotate(4deg); } .ds-figure-cap { margin-top: .75rem; font-family: 'Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; color: #5c5a52; }"
+    },
+    {
+      "name": "Metadata Band",
+      "kind": "custom",
+      "description": "The ruled facts on every entry: issue, stack, status.",
+      "html": "<dl class=\"ds-band\"><div><dt>Stack</dt><dd>React · dnd-kit · Markdown</dd></div></dl>",
+      "css": ".ds-band { margin: 0; } .ds-band > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-top: 1px solid #cfc9b9; padding-top: .625rem; margin-top: .625rem; } .ds-band dt { font-family: 'Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; color: #5c5a52; } .ds-band dd { margin: 0; font-family: 'Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .1em; color: #1d1d1b; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Sticky 56px paper bar; hairline appears only after scroll.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-name\" href=\"#top\">Nephia</a><nav class=\"ds-nav-links\"><a href=\"#work\">Work</a><a href=\"#about\">About</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 56px; background: #f2f1ea; border-bottom: 1px solid #cfc9b9; padding: 0 2rem; } .ds-nav-name { font-family: 'Archivo', Helvetica, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: -.02em; color: #1d1d1b; text-decoration: none; } .ds-nav-links { display: flex; gap: 1.75rem; } .ds-nav-links a { font-family: 'Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; color: #5c5a52; text-decoration: underline; text-decoration-color: #cfc9b9; text-underline-offset: 4px; } .ds-nav-links a:hover { color: #1d1d1b; text-decoration-color: #26413e; }"
+    },
+    {
+      "name": "Section Opener",
+      "kind": "custom",
+      "description": "1.5px ink rule, headline left, figure right.",
+      "html": "<div class=\"ds-opener\"><h2>Bench log</h2><span>05 entries</span></div>",
+      "css": ".ds-opener { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; border-top: 1.5px solid #1d1d1b; padding: 1rem 0 1.5rem; } .ds-opener h2 { margin: 0; font-family: 'Archivo', Helvetica, sans-serif; font-size: 2.25rem; font-weight: 600; letter-spacing: -.03em; line-height: 1; color: #1d1d1b; } .ds-opener span { font-family: 'Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .1em; color: #5c5a52; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Bench Log",
+    "overview": "This system is a ledger, not a portfolio shell. The page is ruled log paper: every section is an entry, every entry is a horizontal row closed by its own rule, and every artifact on it is physically taped down — slightly out of square, with a caption in the margin. Nothing floats. Nothing is contained in a card. The geometry comes from the ruling, not from boxes. Two inks do the work: iron black as the voice, one petrol secondary for structure only, and a single vermilion stamp ink reserved for state alone.",
+    "keyCharacteristics": [
+      "Horizontal rules as the primary structural device; no cards, no containers, no radii.",
+      "Two inks plus one state ink, at fixed roles.",
+      "Evidence is always a photograph with tape and a margin caption, never a decorative graphic.",
+      "Metadata bands (issue, stack, status) on every entry instead of an icon row.",
+      "One authored motion: a hovered entry squares its stamp and tightens its link."
+    ],
+    "rules": [
+      { "name": "The Two-Ink Rule", "body": "Iron and petrol, fixed roles. Petrol marks structure; iron speaks. The only other ink is the stamp, and it means state.", "section": "colors" },
+      { "name": "The Recorded-Fact Rule", "body": "If it is data — a date, an index, a stack, a caption — it is mono and uppercase. If it is written prose, it is the grotesk. Never mix the two voices inside one line of text.", "section": "typography" },
+      { "name": "The Flat Sheet Rule", "body": "The page is one sheet of paper. Nothing floats above it; the only things with a shadow are the tape and the stamp, because they are stuck on.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do open each section with a 1.5px ink rule and place its figure in the right margin.",
+      "Do keep every entry's facts in a ruled metadata band (issue, stack, status) instead of an icon row.",
+      "Do caption every figure with its figure number, in mono.",
+      "Do keep body measure between 46ch and 62ch."
+    ],
+    "donts": [
+      "Don't add border radius, shadow, or a card wrapper to any element.",
+      "Don't use petrol for a headline or vermilion for prose emphasis; both mean structure and state respectively.",
+      "Don't substitute an icon or an emoji for the stamp.",
+      "Don't animate an entrance on scroll; the only motion is the hover of an entry and its figure.",
+      "Don't introduce a second display face or a second mono."
+    ]
+  }
+}

@@ -3,30 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#faf9f5" />
-    <script>
-      try {
-        var t = localStorage.getItem("theme");
-        if (
-          t === "dark" ||
-          (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)
-        ) {
-          document.documentElement.classList.add("dark");
-        }
-      } catch (e) {}
-    </script>
+    <meta name="theme-color" content="#f4f0e6" />
     <link rel="icon" type="image/x-icon" href="/assets/crystalico96.ico" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Poppins:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
     <meta
       name="description"
-      content="Nephia — Front-End Engineer. Portfolio, projects and contact."
+      content="Nephia — front-end engineer. Shipped interfaces, precise, fast, human. Click any piece to try it live."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nephia — Front-End Engineer" />
+    <meta
+      property="og:description"
+      content="Shipped interfaces, precise, fast, human. Click any piece to try it live."
+    />
+    <link rel="apple-touch-icon" href="/assets/crystalico96.ico" />
     <title>Nephia — Front-End Engineer</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('nephia-theme')
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          document.documentElement.setAttribute('data-theme', theme)
+          document.documentElement.style.colorScheme = theme
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
