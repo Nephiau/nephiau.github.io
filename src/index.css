@@ -282,7 +282,7 @@ button:focus-visible {
   border-radius: 0 0 2px 2px;
 }
 
-/* Aged music manuscript: warm ochre wash, printed staff groups, grain and fibre. */
+/* Aged paper: warm ochre wash, vignette, grain and fibre. */
 .paper-texture {
   position: fixed;
   inset: 0;
@@ -295,19 +295,6 @@ button:focus-visible {
     radial-gradient(ellipse 75% 55% at 86% 80%, rgba(158, 123, 70, 0.2), transparent 60%),
     radial-gradient(ellipse 65% 45% at 62% 42%, rgba(192, 161, 106, 0.14), transparent 58%),
     radial-gradient(circle at 50% 46%, transparent 54%, rgba(116, 88, 48, 0.32) 100%),
-    linear-gradient(
-      to bottom,
-      rgba(150, 116, 64, 0.26) 0 1px,
-      transparent 1px 9px,
-      rgba(150, 116, 64, 0.26) 9px 10px,
-      transparent 10px 17px,
-      rgba(150, 116, 64, 0.26) 17px 18px,
-      transparent 18px 25px,
-      rgba(150, 116, 64, 0.26) 25px 26px,
-      transparent 26px 33px,
-      rgba(150, 116, 64, 0.26) 33px 34px,
-      transparent 34px 96px
-    ),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.42'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='760'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='0.3'/%3E%3C/svg%3E");
   background-size:
@@ -315,10 +302,9 @@ button:focus-visible {
     100% 100%,
     100% 100%,
     100% 100%,
-    100% 96px,
     180px 180px,
     760px 760px;
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat-y, repeat, repeat;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
   transition: opacity 0.3s ease;
 }
 
